@@ -17,15 +17,6 @@ services:
       timeout: 10s
       retries: 5
 
-   # --- 2. MongoDB Database Service ---
-  db:
-    image: mongo:latest # Use the official MongoDB image
-    container_name: mongodb_service
-    ports:
-      - "27017:27017" # Expose standard MongoDB port (optional for local testing)
-    volumes:
-      - mongo-data:/data/db # Persist data across container restarts
-
   # --- 3. Node.js API Gateway ---
   api-gateway:
     build:
@@ -37,7 +28,9 @@ services:
     # Ensure API Gateway starts only after the ML service is ready
     depends_on:
       - ml-service
-      - db
+    environment:
+      - ATLAS_URI=mongodb+srv://sahilkmohite897_db_user:NvSj2WGRoBSHSe29@cluster0.uxb0vca.mongodb.net/?appName=Cluster0
+      - ML_API_URL=http://ml-service:8000/predict_sentiment
 
   # --- 4. React Frontend ---
   # React is often built and served statically, but here we keep it simple for local dev
@@ -56,8 +49,5 @@ services:
       - /app/node_modules # Do not overwrite node_modules with host volume
     environment:
       # This tells the React app where the Node.js service is
-      - REACT_APP_API_URL=http://localhost:5000/api/analyze
+      - REACT_APP_API_URL=http://localhost:5000/api
 
-# Define the named volume for data persistence outside the containers
-volumes:
-  mongo-data: 

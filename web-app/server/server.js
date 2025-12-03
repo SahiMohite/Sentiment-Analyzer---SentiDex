@@ -6,9 +6,14 @@ require('dotenv').config();
 
 const app = express();          // Creates an express application.
 const PORT = process.env.PORT;
+ 
+const MONGO_URI = process.env.ATLAS_URI;        
+const ML_API_URL = process.env.ML_API_URL;
 
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/sentiment_history';           
-const ML_SERVICE_URL = process.env.ML_API_URL || "http://127.0.0.1:8000/predict_sentiment"; 
+if (!MONGO_URI) {
+    console.error("FATAL ERROR: ATLAS_URI is not defined.");
+    process.exit(1);
+}
 
 // --- Database Connection ---
 mongoose.connect(MONGO_URI)
@@ -41,7 +46,7 @@ app.post('/api/analyze', async (req, res) => {      // Your React frontend will 
 
     try {
         // 1. Call Python ML Service
-        const mlResponse = await axios.post(ML_SERVICE_URL, { text });      // This makes Express act like a gateway / middleware.
+        const mlResponse = await axios.post(ML_API_URL, { text });      // This makes Express act like a gateway / middleware.
         const analysisData = mlResponse.data;
 
         // 2. Save result to MongoDB
@@ -77,5 +82,5 @@ app.listen(PORT, () => {
     console.log(`Express server running on http://localhost:${PORT}`);
 });
 
-// RUN COMMANDS:(inside M:\Resume project\fullstack-ml-project\web-app\server)
+// RUN COMMAND:
 // node server.js
