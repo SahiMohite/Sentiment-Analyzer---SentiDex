@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # --- 1. Python ML Service ---
+  ml-service:
+    build:
+      context: ./ml-service # Location of the Dockerfile
+      dockerfile: Dockerfile
+    container_name: ml_prediction_service
+    ports:
+      - "8000:8000" # Expose the ML port (optional for internal use, but good for testing)
+    expose:
+      - 8000 # Internal container port
+    healthcheck: # NEW HEALTHCHECK BLOCK
+      test: ["CMD", "curl", "-f", "http://localhost:8000/docs"] # Check if FastAPI docs endpoint is alive
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+   # --- 2. MongoDB Database Service ---
+  db:
+    image: mongo:latest # Use the official MongoDB image
+    container_name: mongodb_service
+    ports:
+      - "27017:27017" # Expose standard MongoDB port (optional for local testing)
+    volumes:
+      - mongo-data:/data/db # Persist data across container restarts
+
+  # --- 3. Node.js API Gateway ---
+  api-gateway:
+    build:
+      context: ./web-app/server # Location of the Dockerfile
+      dockerfile: Dockerfile
+    container_name: node_api_gateway
+    ports:
+      - "5000:5000" # Expose the Node port to your host machine
+    # Ensure API Gateway starts only after the ML service is ready
+    depends_on:
+      - ml-service
+      - db
+
+  # --- 4. React Frontend ---
+  # React is often built and served statically, but here we keep it simple for local dev
+  frontend:
+    build:
+      context: ./web-app/client # Location of the React code
+      dockerfile: Dockerfile.dev # We need a simple dev Dockerfile here (see next step)
+    container_name: react_frontend
+    ports:
+      - "3000:3000"
+    # Since the frontend calls the API Gateway, it depends on it
+    depends_on:
+      - api-gateway
+    volumes:
+      - ./web-app/client:/app
+      - /app/node_modules # Do not overwrite node_modules with host volume
+    environment:
+      # This tells the React app where the Node.js service is
+      - REACT_APP_API_URL=http://localhost:5000/api/analyze
+
+# Define the named volume for data persistence outside the containers
+volumes:
+  mongo-data: 

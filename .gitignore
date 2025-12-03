@@ -1,0 +1,27 @@
+# Docker Specific Files
+.docker/
+docker-compose.override.yml
+# Exclude all generated containers/network artifacts
+*.stack.yml
+
+# Compiled/Build Outputs
+/web-app/client/build
+/web-app/client/dist
+
+# Model Files and Data
+# We keep these for deployment, but list them in case they become too large
+# *.pkl 
+# *.h5
+# *.csv
+
+# Environment Files (CRITICAL for security)
+.env
+.env.local
+.env.development.local
+.env.production.local
+**/local.settings.json
+
+# IDE Files
+.idea/
+.vscode/
+*.swp
