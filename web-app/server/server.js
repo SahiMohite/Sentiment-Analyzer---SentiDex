@@ -5,7 +5,6 @@ const mongoose = require('mongoose');
 require('dotenv').config(); 
 
 const app = express();          // Creates an express application.
-const PORT = process.env.PORT;
  
 const MONGO_URI = process.env.ATLAS_URI;        
 const ML_API_URL = process.env.ML_API_URL;
@@ -77,9 +76,14 @@ app.get('/api/history', async (req, res) => {
     }
 });
 
+app.get('/', (req, res) => {
+    res.send('Sentiment API Gateway is Running! Use /api/analyze to post data.');
+});
+
+const PORT = process.env.PORT || 5000;
 // Starts Express server.
 app.listen(PORT, () => {
-    console.log(`Express server running on http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
 
 // RUN COMMAND:
