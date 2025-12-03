@@ -1,0 +1,32 @@
+# Stage 1: Build the React application
+FROM node:20-alpine as build
+WORKDIR /app
+
+# Copy package files first for better caching
+COPY package.json .
+COPY package-lock.json .
+
+# CRITICAL STEP: Install all dependencies, including react-router-dom
+RUN npm install
+
+# Copy source code and build the application
+COPY . .
+RUN npm run build # Or whatever your build command is if serving statically
+
+# Stage 2: Run the application (if you are using a development server)
+# Based on your logs, you are using react-scripts start, so you may only have the stage below:
+
+FROM node:20-alpine
+WORKDIR /app
+
+# Copy necessary files for the development server
+COPY package.json .
+COPY package-lock.json .
+
+# CRITICAL STEP: Install dependencies here too if you are running 'npm start'
+RUN npm install
+
+COPY . .
+
+# Run the React development server
+CMD ["npm", "start"]

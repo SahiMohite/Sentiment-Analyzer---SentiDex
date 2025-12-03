@@ -1,0 +1,288 @@
+/* General Body and App Layout */
+.logo-container {
+    position: absolute; /* Position relative to the parent body/viewport */
+    top: 20px;
+    left: 20px;
+    background-color: #a78bfa; /* Vibrant purple background */
+    width: 60px; /* Square dimensions */
+    height: 60px;
+    border-radius: 12px; /* Softly rounded corners */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10; /* Ensure it stays above other elements */
+    box-shadow: 0 4px 15px rgba(167, 139, 250, 0.6); /* Prominent shadow */
+    transition: transform 0.3s ease;
+}
+
+.logo-container:hover {
+    transform: scale(1.05); /* Slight enlarge effect on hover */
+    cursor: default;
+}
+
+.logo-text {
+    color: #0f172a; /* Dark text for contrast against purple */
+    font-size: 1.8em;
+    font-weight: 800; /* Extra bold */
+    letter-spacing: -1px; /* Tighter letter spacing */
+}
+
+body {
+  position: relative;
+  margin: 0;
+  font-family: 'Poppins', sans-serif; /* A modern, clean font */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0f172a; /* Darker blue-gray background */
+  color: #e2e8f0; /* Light off-white text for contrast */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Full viewport height */
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+
+.App {
+  background-color: #1e293b; /* Slightly lighter blue-gray for the app card */
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* Deeper shadow for depth */
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  border: 1px solid #334155; /* Subtle border */
+  animation: fadeIn 0.8s ease-out; /* Fade in animation for the app */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+h1 {
+  margin-top: 20px;
+  color: #a78bfa; /* Vibrant purple for the main title */
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* Space between text and emoji */
+}
+
+h1 .emoji {
+  animation: bounce 2s infinite; /* Subtle bounce for the emoji */
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+
+/* Textarea Input */
+textarea {
+  width: calc(100% - 40px); /* Adjust for padding */
+  padding: 15px 20px;
+  margin-bottom: 25px;
+  border: 2px solid #475569; /* Darker border */
+  border-radius: 10px;
+  background-color: #334155; /* Even darker input background */
+  color: #f8fafc; /* Lighter text color in input */
+  font-size: 1.1em;
+  resize: vertical; /* Allow vertical resizing */
+  outline: none; /* Remove default outline */
+  transition: all 0.3s ease;
+  min-height: 100px;
+}
+
+textarea::placeholder {
+  color: #94a3b8; /* Lighter placeholder text */
+}
+
+textarea:focus {
+  border-color: #a78bfa; /* Highlight on focus */
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3); /* Glow effect */
+}
+
+/* Button */
+button {
+  background-color: #a78bfa; /* Primary button color */
+  color: #0f172a; /* Dark text for contrast */
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(167, 139, 250, 0.4); /* Button shadow */
+}
+
+button:hover:not(:disabled) {
+  background-color: #8b5cf6; /* Darker purple on hover */
+  transform: translateY(-2px); /* Lift effect */
+  box-shadow: 0 6px 20px rgba(167, 139, 250, 0.6);
+}
+
+button:disabled {
+  background-color: #475569; /* Gray for disabled state */
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Error Message */
+p {
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+.error-message { /* Specific class for error messages */
+  color: #ef4444; /* Red color for errors */
+  margin-top: 15px;
+  font-weight: 500;
+  animation: shake 0.5s; /* Subtle shake for errors */
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+/* Result Box */
+.result-box {
+  background-color: #334155; /* Slightly darker than app background */
+  border-radius: 10px;
+  padding: 25px;
+  margin-top: 30px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2); /* Inset shadow */
+  border: 1px solid #475569;
+  animation: slideInUp 0.6s ease-out; /* Animation for result box */
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-box h2 {
+  color: #84cc16; /* Green for result title */
+  font-size: 1.8em;
+  margin-bottom: 15px;
+}
+
+.result-box p {
+  margin: 10px 0;
+  font-size: 1.1em;
+}
+
+.result-box p span {
+  font-weight: 700;
+}
+
+.result-box .analyzed-text {
+  font-style: italic;
+  color: #94a3b8; /* Muted color for the quoted text */
+  margin-top: 20px;
+  border-top: 1px dashed #475569;
+  padding-top: 15px;
+}
+
+/* Sentiment Colors (as per your JS) */
+.sentiment-positive {
+  color: #4ef04e; /* Bright green */
+}
+
+.sentiment-negative {
+  color: #ff6b6b; /* Bright red */
+}
+
+.sentiment-neutral {
+  color: #ffb84d; /* Warm orange */
+}
+
+/* History Link Button */
+.history-link {
+    position: absolute;
+    top: 35px;
+    right: 30px;
+    color: #a78bfa; /* Purple color */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9em;
+    padding: 5px 10px;
+    border: 1px solid #a78bfa;
+    border-radius: 5px;
+    transition: all 0.2s ease;
+}
+
+.history-link:hover {
+    background-color: #a78bfa;
+    color: #0f172a;
+    box-shadow: 0 2px 10px rgba(167, 139, 250, 0.4);
+}
+
+.back-link {
+    color: #84cc16; /* Green color for back link */
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.history-item {
+    text-align: left;
+    padding: 15px 20px;
+}
+
+.history-item h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #475569;
+    padding-bottom: 5px;
+    font-size: 1.4em;
+    color: #a78bfa;
+}
+
+.history-item .timestamp {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.8em;
+    color: #94a3b8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .App {
+    padding: 25px;
+  }
+  .logo-container {
+    top: 15px;
+    left: 15px;
+    width: 50px; /* Slightly smaller on mobile */
+    height: 50px;        
+    font-size: 1.5em;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+  
+  textarea {
+    width: calc(100% - 30px);
+  }
+}
