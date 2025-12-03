@@ -45,7 +45,7 @@ app.post('/api/analyze', async (req, res) => {      // Your React frontend will 
 
     try {
         // 1. Call Python ML Service
-        const mlResponse = await axios.post(ML_API_URL, { text });      // This makes Express act like a gateway / middleware.
+        const mlResponse = await axios.post(`${process.env.ML_API_URL}/predict_sentiment`, { text });      // This makes Express act like a gateway / middleware.
         const analysisData = mlResponse.data;
 
         // 2. Save result to MongoDB

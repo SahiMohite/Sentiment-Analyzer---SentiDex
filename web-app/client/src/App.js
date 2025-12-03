@@ -4,7 +4,7 @@ import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
 import History from './History'; 
 import "./App.css";
 
-const API_URL = `${process.env.REACT_APP_API_URL}/analyze`;
+const API_URL = process.env.REACT_APP_API_URL;
 
 // Component for the main Analysis Page
 const AnalysisPage = ({ inputText, setInputText, prediction, setPrediction, loading, setLoading, error, setError }) => {
@@ -19,7 +19,7 @@ const AnalysisPage = ({ inputText, setInputText, prediction, setPrediction, load
         setPrediction(null);
     
         try {
-          const res = await axios.post(API_URL, { text: inputText });
+          const res = await axios.post(`${API_URL}/analyze`, { text: inputText });
           setPrediction(res.data);
         } catch (err) {
           console.error(err);
